@@ -144,8 +144,8 @@ where it left off.
 The HTTP/WebSocket API is unchanged: the official ESPSomfy-RTS-HA
 integration keeps working, entities and dashboards are preserved.
 Home Assistant finds the device on its own (UPnP or mDNS), with the official integration
-as with the companion
-[ESPSomfy-RTS Enhanced](https://github.com/Pulpyyyy/ESPSomfy-RTS-enhanced)
+as with the
+[ESPSomfy-RTS Companion](https://github.com/Pulpyyyy/ESPSomfy-RTS-companion)
 integration, which is made for this firmware.
 
 ## Troubleshooting

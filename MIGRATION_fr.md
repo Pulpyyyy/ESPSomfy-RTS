@@ -155,8 +155,8 @@ exactement où il s'était arrêté.
 L'API HTTP/WebSocket est inchangée : l'intégration officielle
 ESPSomfy-RTS-HA continue de fonctionner, entités et tableaux de bord
 conservés. Home Assistant trouve le boîtier tout seul (UPnP ou mDNS), avec l'intégration
-officielle comme avec l'intégration compagnon
-[ESPSomfy-RTS Enhanced](https://github.com/Pulpyyyy/ESPSomfy-RTS-enhanced),
+officielle comme avec l'intégration
+[ESPSomfy-RTS Companion](https://github.com/Pulpyyyy/ESPSomfy-RTS-companion),
 faite pour ce firmware.
 
 ## Dépannage
