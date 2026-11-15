@@ -75,11 +75,11 @@ div.wait-overlay.has-label {
 }
 div.wait-overlay .wait-label {
     z-index: 1000;
-    color: #fff;
+    color: var(--ink);
     font-size: var(--fs-lg);
     font-weight: bold;
     text-align: center;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    text-shadow: 0 1px 4px var(--surface);
     max-width: 90%;
 }
 /* "Already on this version" note in the GitHub update dialog. */
@@ -349,7 +349,6 @@ div.wait-overlay .wait-label {
 .message-content {
     position: relative;
     width: 90%;
-    padding: 5px 30px 30px 30px;
     color: var(--ink);
     background: var(--unibloc-color);
     border-radius: var(--radius-bloc);
@@ -544,7 +543,7 @@ div.error-message {
     left: calc(var(--step-width) / 2);
     right: calc(var(--step-width) / 2);
     height: 3px;
-    background: #444;
+    background: var(--line);
     z-index: 0;
 }
 .stepper-wrapper::after {
@@ -574,8 +573,8 @@ div.error-message {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #444;
-    color: #ccc;
+    background: var(--tonal);
+    color: var(--ink-2);
     font-weight: bold;
     border: 4px solid var(--unibloc-color);
     z-index: 2;
@@ -583,13 +582,13 @@ div.error-message {
     margin-bottom: 3px;
 }
 /* Active states */
-.wizard[data-stepid="1"] .stepper-item[data-stepid="1"] .step-counter { background: var(--accent-color); color: white; }
+.wizard[data-stepid="1"] .stepper-item[data-stepid="1"] .step-counter { background: var(--accent-color); color: var(--on-accent); }
 .wizard[data-stepid="2"] .stepper-item[data-stepid="1"] .step-counter,
-.wizard[data-stepid="2"] .stepper-item[data-stepid="2"] .step-counter { background: var(--accent-color); color: white; }
+.wizard[data-stepid="2"] .stepper-item[data-stepid="2"] .step-counter { background: var(--accent-color); color: var(--on-accent); }
 .wizard[data-stepid="3"] .stepper-item[data-stepid="1"] .step-counter,
 .wizard[data-stepid="3"] .stepper-item[data-stepid="2"] .step-counter,
-.wizard[data-stepid="3"] .stepper-item[data-stepid="3"] .step-counter { background: var(--accent-color); color: white; }
-.wizard[data-stepid="4"] .stepper-item .step-counter { background: var(--accent-color); color: white; }
+.wizard[data-stepid="3"] .stepper-item[data-stepid="3"] .step-counter { background: var(--accent-color); color: var(--on-accent); }
+.wizard[data-stepid="4"] .stepper-item .step-counter { background: var(--accent-color); color: var(--on-accent); }
 /* Step title */
 .step-title-container {
     text-align: center;
@@ -614,7 +613,6 @@ div.error-message {
 }
 .LinkGroupSelect {
     border: 1px solid var(--line);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 .blocsteps-row {
     flex-direction: row;
@@ -666,12 +664,12 @@ div.error-message {
     padding:0;
 }
 #divRollingCode button[line] {
-    border: 2px solid #398a1b;
-    color: #398a1b;
+    border: 2px solid var(--ok);
+    color: var(--ok);
 }
 #divRollingCode button[line]:hover {
-    background: #398a1b;
-    color: white;
+    background: var(--ok);
+    color: var(--surface);
 }
 #divGitInstall .unibloc [line] {
     text-align: left;
@@ -695,22 +693,18 @@ button[line].fw-sidebar-button {
 button[line].fw-sidebar-button:hover,
 .fw-mobile-banner:hover {
     background: var(--danger);
-    color: #fff;
+    color: var(--md-on-error);
     border-color: var(--danger);
     transition: all 0.3s ease-out !important;
-}
-.fw-mobile-banner{
-    display: none !important;
 }
 .fw-mobile-banner {
     position: relative;
     font-size: var(--fs-xs);
     font-weight: bold;
-    background: #fcfcfc;
+    background: var(--surface);
     color: var(--danger);
     padding: 2px var(--sp-12);
     border-radius: var(--radius-bloc);
-    border-top: none;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     width: fit-content;
     margin: auto;
@@ -721,9 +715,6 @@ button[line].fw-sidebar-button:hover,
 #divSidebarUpdate.procFwStatusshow {display: flex !important;}
 #divFirmwareUpdate {display: none !important;}
 
-.firmware-message svg{
-    --update-icon-color: #000;
-}
 /*github page*/
 .labelgrey {
     font-size: var(--fs-sm);
@@ -789,7 +780,7 @@ button[line].fw-sidebar-button:hover,
 }
 #divUploadFile .step-counter {
 background: var(--accent-color);
-color: white;
+color: var(--on-accent);
 display: flex;
 margin: 0;
 }
@@ -900,7 +891,6 @@ cursor: pointer;
     padding: 40px var(--sp-20);
     color: var(--ink-2);
     text-align: center;
-    opacity: 0.6;
 }
 .empty-state-container svg {
     width: 100px;
@@ -1146,13 +1136,13 @@ cursor: pointer;
 .pos-apron {
     position: relative; height: clamp(230px, 44vh, 340px); overflow: hidden;
     border-radius: 14px; background: var(--sky); box-shadow: inset 0 0 0 1px var(--line);
-    cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+    cursor: ns-resize; user-select: none; -webkit-user-select: none;
 }
 .pos-apron:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
 .pos-apron .shutter { transition: none; border-bottom: 0; }
 .pos-apron .vz-canvas, .pos-apron .vz-door, .pos-apron .vz-slats, .pos-apron .vz-cord { transition: none; }
-.pos-grip { position: absolute; left: 0; right: 0; height: 22px; transform: translateY(-11px); display: grid; place-items: center; pointer-events: none; }
-.pos-grip::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; background: var(--accent-color); }
+.pos-grip { position: absolute; left: 0; right: 0; display: grid; place-items: center; }
+.pos-grip::before { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: var(--accent-color); }
 .pos-grip::after { content: ""; position: relative; width: 44px; height: 14px; border-radius: var(--radius-round); background: var(--accent-color); box-shadow: 0 0 0 3px var(--surface); }
 .pos-now { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--ink); opacity: .75; pointer-events: none; }
 .pos-now span { position: absolute; left: 6px; top: 3px; padding: 0 6px; border-radius: 6px; background: var(--surface); color: var(--ink); font-size: var(--fs-xs); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1393,11 +1383,6 @@ div.eth-setting-line label {
     opacity: 0.7;
     margin-bottom: 2px;
 }
-.scanfreqRssiLeft .uniLabel{
-    font-size: var(--fs-xs);
-    opacity: 0.7;
-    margin-bottom: 2px;
-}
 .scanfreqValue,
 .scanfreqValueColor {
     font-size: var(--fs-lg);
@@ -1443,8 +1428,6 @@ div.eth-setting-line label {
         opacity:0.8;
     }
     .scanfreqSignal svg {
-        width:20px;
-        height:20px;
         opacity:0.8;
     }
         .scanfreqSignal svg {
@@ -1561,7 +1544,7 @@ div.eth-setting-line label {
 .boot-steps li.is-done::before { background: var(--ok-dot); border-color: var(--ok-dot); }
 .boot-steps li.is-done::after {
     content: ''; position: absolute; left: 7px; top: 4px; width: 5px; height: 9px;
-    border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 @keyframes bootSpin { to { transform: rotate(360deg); } }
 .boot-elapsed { margin: 0 0 14px 32px; color: var(--ink-2); font-variant-numeric: tabular-nums; }

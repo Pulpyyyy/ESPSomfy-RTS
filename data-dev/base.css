@@ -255,17 +255,10 @@ div.frame-pulses,
     white-space: nowrap;
 }
 /* Shape + elevation (MD3): rounded, tonally elevated cards; rounded inputs/buttons. */
-.unibloc { border-radius: var(--radius-card); box-shadow: var(--shadow-1); }
 .inputAndSelect { border-radius: var(--radius-input); }
 button, .buttonUpdate { border-radius: var(--radius-button); }
-/* MD3 components: filled-tonal medium-emphasis buttons, MD3 switches, and
-   hover/press state layers. The primary filled save buttons stay untouched. */
-.divButton { background: var(--tonal); border: none; box-shadow: none; }
 .divButton .buttonUpdate { color: var(--ink); }
-.divButton .uniStatus { opacity: .75; }
 .divButton:active { background: color-mix(in srgb, var(--accent-color) 12%, var(--tonal)); }
-/* MD3 switch: outlined track when off, primary fill when on. */
-.switch:has(input:checked) { background: var(--accent-color); border-color: var(--accent-color); }
 html, body {
     margin: 0;
     padding: 0;
@@ -276,7 +269,7 @@ html, body {
    deflated 12.5% below their documented values (--fs-xs rendered 10.5px, under
    the 11px M3 floor).  body alone carries the default size, and the Roboto
    stack above is no longer overridden by a later Helvetica declaration. */
-body { font-size: 0.9375rem; line-height: 1.45; background: var(--bg); }
+body { font-size: 0.9375rem; line-height: 1.45; }
 * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -303,8 +296,6 @@ h1 {
 }
 hr {
     display: block;
-    width:100%;
-    border: 1px solid var(--line);
 }
 .hrDiv,
 .hrDivFooter{
@@ -404,7 +395,6 @@ form {
     .divButton:hover {
         background: color-mix(in srgb, var(--accent-color) 30%, var(--unibloc-color));
         border: 1px solid var(--accent-color);
-        width: inherit;
     }
 
 select.inputAndSelect {
@@ -437,38 +427,21 @@ select.inputAndSelect option {
     color: var(--ink);
     background: var(--surface) !important;
     border: 1px solid var(--field);
-    background: transparent;
     cursor: pointer;
 }
 .input-mqtt {
     clear: both;
-    padding: var(--sp-4) 0;
     position: relative;
-    margin-top: var(--sp-16);
     width: 100%;
 }
 .input-mqtt > span {
-    color: var(--ink-2);
     display: inline-block;
-    margin: 0 0 5px 0;
-    padding: 5px 0 0;
     position: relative;
     word-wrap: break-word;
-    font-size: var(--fs-md);
-    font-weight: bold;
 }
 .input-mqtt .select {
     color: var(--ink-2);
     margin-bottom: 0;
-}
-.input-mqtt select[name="mqtt-protocol"] {
-    width: 75px;
-}
-.input-mqtt input[name="mqtt-port"] {
-    width: 55px;
-}
-.input-mqtt input[name="mqtt-host"] {
-    width:calc(100% - 164px);
 }
 .custom-checkbox {
     width: 24px;
@@ -487,7 +460,7 @@ select.inputAndSelect option {
     position: absolute;
     width: 6px;
     height: 12px;
-    border: solid white;
+    border: solid var(--md-on-error);
     border-width: 0 3px 3px 0;
     left: 6px;
     top: 1px;
@@ -513,11 +486,7 @@ label.uniRow {
     user-select: none;
 }
 .uniRow {
-    border-radius: var(--radius-bloc);
     transition: background 0.2s;
-}
-.uniText {
-    max-width: 80%;
 }
 .uniStatus {
     font-size: var(--fs-xs);
@@ -571,7 +540,6 @@ input[type="password"].pin-digit {
     display: inline-block;
 }
 input[type="password"].pin-digit:focus {
-    margin: 0 0.3rem;
     border-color: var(--accent-color);
     outline: 3px solid var(--accent-color);
     outline-offset: 2px;
@@ -861,14 +829,6 @@ input[type="number"] {
     color: var(--ink);
     opacity: 1;
 }
-fieldset {
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-input);
-    padding: 25px;
-    margin-top: var(--sp-20);
-    position: relative;
-}
 .switch {
     display: inline-block;
     position: relative;
@@ -962,9 +922,6 @@ fieldset {
     width: 100%;
     gap: var(--sp-20);
 }
-.footer-overlay {
-    gap: var(--sp-20);
-}
 button {
     display: inline-block;
     width: 100%;
@@ -1010,9 +967,6 @@ button[pop] {
     border-radius: var(--radius-button);
     font-weight: 500;
     text-transform: none;
-    width: auto;
-}
-button[srow] {
     width: auto;
 }
 /* MD3 disabled convention: on-surface at 38% over a 12% fill, theme-neutral
@@ -1067,7 +1021,6 @@ button:disabled:active {
 .version-badge {
     font-size: var(--fs-xs);
     font-family: monospace;
-    opacity: 0.7;
     margin-left: auto;
     padding-left: var(--sp-12);
     white-space: nowrap;
@@ -1078,8 +1031,6 @@ button:disabled:active {
 .error {
     display: flex;
     align-items: center;
-    border-radius: var(--radius-bloc);
-    padding: var(--sp-8) var(--sp-12);
     margin-top: var(--sp-16);
 }
 .warning {
@@ -1338,9 +1289,7 @@ button:disabled:active {
 }
 @media (max-width: 480px) {
     body {
-        margin-top: 0px;
         height: 100%;
-        margin: 0;
         padding: 0;
         overflow-x: hidden;
     }

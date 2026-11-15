@@ -135,8 +135,6 @@ div.signal use.active {
     letter-spacing: 0.5px;
 }
 .no-wifi {
-    padding: 30px var(--sp-12);
-    text-align: center;
     color: var(--ink-2);
     font-size: var(--fs-sm);
 }
@@ -167,13 +165,7 @@ div.wifiSignal {
     transition: background 0.3s ease, border 0.3s ease;
 }
 .chooseWifiEth:hover {
-    background: color-mix(in srgb, var(--accent-color) 50%, var(--unibloc-color));
     cursor: pointer;
-    border: 1px solid var(--accent-color);
-}
-.chooseWifiEth:has(input:checked) {
-    background: color-mix(in srgb, var(--accent-color) 30%, var(--unibloc-color));
-    border: 1px solid var(--accent-color);
 }
 /* Shade, group and repeater page */
 .empty-state {
@@ -196,7 +188,6 @@ div.wifiSignal {
 }
 .empty-subtext {
     font-size: var(--fs-sm);
-    opacity: 0.7;
 }
 .dragtxt {
     font-size: 0.95em;
@@ -377,7 +368,6 @@ display: none;
 .gpioRadio-sep { color: var(--ink-2); opacity: 0.6; }
 
 .help-container {
-    position: relative;
     display: inline-block;
 }
 .help-container svg {
@@ -957,8 +947,8 @@ html:has(#savebar:not([hidden])) { scroll-padding-bottom: 150px; }
 .gtile-buttons { display: flex; gap: 6px; align-items: center; margin: 0; }
 .gtile .btn { min-width: 44px; padding: 0 12px; }
 .gtile .btn svg { width: 22px; height: 22px; }
-#divShadeControls { display: block; padding: 0; max-width: none; margin: 0; }
-.room-sec { margin: 0 0 26px; display: flex; flex-direction: column; gap: 10px; }
+#divShadeControls { padding: 0; max-width: none; margin: 0; }
+.room-sec { display: flex; flex-direction: column; gap: 10px; }
 .room-sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 12px; }
 .room-sec-actions .room-cmd {
     position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -966,15 +956,13 @@ html:has(#savebar:not([hidden])) { scroll-padding-bottom: 150px; }
 }
 .room-sec-actions .room-cmd::after { content: ""; position: absolute; inset: -6px -4px; }
 .room-sec-actions .room-cmd svg { width: 18px; height: 18px; }
-.room-sec .room-cmd-stop { display: none; }
-.room-sec.is-moving .room-cmd-stop { display: inline-flex; }
 .room-sec.is-moving .room-sec-sum { display: none; }
 @media (max-width: 600px) { .room-sec-head .room-sec-sum { display: none; } }
 .room-sec-sum { font-size: var(--fs-sm); font-weight: 400; }
 .room-sec-actions { display: flex; gap: 8px; }
 .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 196px), 1fr)); gap: 12px; }
 .tile {
-    position: relative; display: flex; flex-direction: column; gap: 12px;
+    position: relative; flex-direction: column; gap: 12px;
     width: auto; height: auto; max-width: none; margin: 0; min-width: 0;
     padding: 14px; border-radius: 16px; border: 1px solid var(--line);
     background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden;
@@ -1107,14 +1095,11 @@ html:has(#savebar:not([hidden])) { scroll-padding-bottom: 150px; }
 .tile .cmd-stop { align-items: center; justify-content: center; }
 .tile .cmd-stop svg { width: 20px; height: 20px; }
 .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
-.tile-foot:has(.tile-tools:empty):has(.val-tilt:empty) { display: none; }
 .tile-tools { display: flex; gap: 4px; margin-left: auto; }
 .tile-tools .button-my, .tile-tools .button-sunflag {
     width: 36px; height: 36px; border-radius: 8px; color: var(--ink-2); cursor: pointer;
 }
 .tile-tools .button-my:hover, .tile-tools .button-sunflag:hover { background: var(--tonal); }
-.tile-tools svg { width: 26px; height: 26px; }
-.empty-state-container { opacity: 1; color: var(--ink-2); }
 @media (max-width: 899px) {
     .tile-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr)); gap: 10px; }
     .viz, .viz:hover { height: 72px; }
@@ -1223,10 +1208,11 @@ html:has(#savebar:not([hidden])) { scroll-padding-bottom: 150px; }
 
 /* ---- Home: rooms flow side by side, sized to their number of devices ---- */
 :root { --tile-min: 196px; --tile-gap: 12px; }
-@media (max-width: 899px) { :root { --tile-min: 156px; --tile-gap: 10px; } #divShadeControls { gap: 20px 12px; } }
+@media (max-width: 899px) { :root { --tile-min: 156px; --tile-gap: 10px; } }
 /* Sections of one row share their height; a room name on two lines sits closer to its tiles
    instead of pushing them below the neighbours. */
 #divShadeControls { display: flex; flex-wrap: wrap; align-items: stretch; gap: 26px 28px; }
+@media (max-width: 899px) { #divShadeControls { gap: 20px 12px; } }
 #divShadeControls > .room-sec { justify-content: flex-end; }
 .room-sec {
     margin: 0; min-width: min(100%, var(--tile-min)); max-width: 100%;
@@ -1306,10 +1292,10 @@ html:has(#savebar:not([hidden])) { scroll-padding-bottom: 150px; }
 
 /* ---- configuration lists (devices, rooms, groups, repeaters) ---- */
 .room-draggable, .group-draggable, .shade-draggable, .somfyRepeater, .drag-ghost {
-    height: auto; min-height: 56px; padding: 8px 12px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    min-height: 56px;
+    border: 1px solid var(--line);
 }
-.cfg-room { font-size: var(--fs-xs); opacity: 1; color: var(--ink-2); }
+.cfg-room { opacity: 1; color: var(--ink-2); }
 .buttonUpdate:disabled, .buttonUpdate:disabled:hover { background: transparent !important; color: var(--ink) !important; }
 
 .room-sec-head .h2-lg { overflow-wrap: anywhere; }
