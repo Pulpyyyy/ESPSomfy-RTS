@@ -8,9 +8,9 @@
 
 extern Preferences pref;
 
-#define SHADE_HDR_VER 27
+#define SHADE_HDR_VER 28
 #define SHADE_HDR_SIZE 76
-#define SHADE_REC_SIZE 299
+#define SHADE_REC_SIZE 310
 #define GROUP_REC_SIZE 200
 #define TRANS_REC_SIZE 78
 #define ROOM_REC_SIZE 29
@@ -623,14 +623,16 @@ bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename,
   // Version numbers are shared across sibling forks, so a foreign file can
   // declare a version this reader knows with a layout it does not; the
   // declared record size is the fingerprint. Enforce the sizes this lineage
-  // wrote from v24 on (24/25: 276, 26: +liftTime, 27: +curveGain) and refuse
+  // wrote from v24 on (24/25: 276, 26: +liftTime, 27: +curveGain,
+  // 28: +tiltDeadTime) and refuse
   // anything newer than this reader - both would restore as garbage fields.
   if(this->header.version > SHADE_HDR_VER) {
     Serial.printf("Restore file version %u is newer than this firmware (%u)\n", this->header.version, SHADE_HDR_VER);
     if(opened) this->end();
     return false;
   }
-  uint16_t expectedShadeRec = this->header.version >= 27 ? SHADE_REC_SIZE
+  uint16_t expectedShadeRec = this->header.version >= 28 ? SHADE_REC_SIZE
+    : this->header.version == 27 ? 299
     : this->header.version == 26 ? 287 : 276;
   if(this->header.version >= 24 && this->header.shadeRecordSize != expectedShadeRec) {
     Serial.printf("Foreign v%u shade record: %u bytes declared, %u expected\n",
@@ -1045,6 +1047,8 @@ bool ShadeConfigFile::readShadeRecord(SomfyShade *shade) {
   // existing shade changes behaviour after the upgrade.
   if(this->header.version > 26) shade->curveGain = this->readFloat(0.0f);
   else shade->curveGain = 0.0f;
+  if(this->header.version > 27) shade->tiltDeadTime = this->readUInt32(0);
+  else shade->tiltDeadTime = 0;
   if(this->file.position() != startPos + this->header.shadeRecordSize) {
     Serial.println("Reading to end of shade record");
     this->endRecord();
@@ -1183,7 +1187,8 @@ bool ShadeConfigFile::writeShadeRecord(SomfyShade *shade) {
   this->writeUInt8(shade->gpioFlags);
   this->writeUInt8(shade->roomId);
   this->writeUInt32(shade->liftTime);
-  this->writeFloat(shade->curveGain, 4, CFG_REC_END);
+  this->writeFloat(shade->curveGain, 4);
+  this->writeUInt32(shade->tiltDeadTime, CFG_REC_END);
   return true;
 }
 bool ShadeConfigFile::writeSettingsRecord() {

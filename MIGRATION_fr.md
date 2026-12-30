@@ -12,7 +12,7 @@ d'origine. La restauration d'une ancienne sauvegarde sur ce firmware a
 été **vérifiée de bout en bout avec de vraies sauvegardes aux formats
 xkain 2.5.6 et cjkas** : chaque champ est relu à l'identique, et les
 champs ajoutés par ce fork prennent des valeurs neutres (`liftTime`
-0 = désactivé, `curveGain` 0 = pas de correction). Les sauvegardes de
+et `tiltDeadTime` 0 = désactivé, `curveGain` 0 = pas de correction). Les sauvegardes de
 toutes les versions 2.x sont acceptées.
 
 > **Venant du projet d'origine (rstrouse, 2.4.x) ou du fork cjkas** :
@@ -140,8 +140,8 @@ exactement où il s'était arrêté.
    votre carte dans **Assignation GPIO**, allumez la radio et
    enregistrez.
 4. Créez immédiatement une **nouvelle** sauvegarde depuis ce firmware.
-   Le nouveau fichier utilise le format courant (avec `liftTime` et
-   `curveGain` par volet) et devient votre référence.
+   Le nouveau fichier utilise le format courant (avec `liftTime`,
+   `curveGain` et `tiltDeadTime` par volet) et devient votre référence.
 
 > **Retour en arrière ?** Conservez l'*ancien* fichier de sauvegarde
 > v2.x. Une sauvegarde écrite par ce firmware utilise un format

@@ -74,6 +74,7 @@ void SomfyShade::clear() {
   this->liftTime = 0;
   this->curveGain = 0.0f;
   this->tiltTime = 7000;
+  this->tiltDeadTime = 0;
   this->stepSize = 100;
   this->repeats = SOMFY_MIN_REPEATS;
   this->sortOrder = 255;

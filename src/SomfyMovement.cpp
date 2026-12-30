@@ -31,6 +31,9 @@ uint32_t SomfyShade::effectiveLiftTime() {
   if(this->shadeType == shade_types::drycontact || this->shadeType == shade_types::drycontact2) return 0;
   return this->liftTime;
 }
+uint32_t SomfyShade::effectiveTiltDeadTime() {
+  return this->tiltType == tilt_types::integrated ? this->tiltDeadTime : 0;
+}
 // Map the time-linear internal position to the visible position (both in currentPos
 // units: 0 = open, 100 = closed):
 //   phi(p) = p + k*p*(100-p)/100 = (1+k)p - (k/100)p^2
@@ -217,6 +220,7 @@ void SomfyShade::checkMovement() {
   this->p_tiltDirection(this->currentTiltPos == this->tiltTarget ? 0 : this->currentTiltPos > this->tiltTarget ? -1 : 1);
   if(tilt_first) this->p_tiltDirection(this->direction);
   else if(this->direction != 0) this->p_tiltDirection(0);
+  this->tiltDead.track(this->tiltDirection, this->effectiveTiltDeadTime(), this->txWaitJob != 0, curTime, this->tiltStart);
   uint8_t currPos = floor(this->currentPos);
   uint8_t currTiltPos = floor(this->currentTiltPos);
   if(this->direction != 0) this->lastMovement = this->direction;

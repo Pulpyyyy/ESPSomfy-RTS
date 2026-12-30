@@ -3,6 +3,7 @@
 #include "ConfigSettings.h"
 #include "WResp.h"
 #include "Transceiver.h"
+#include "TiltDeadTime.h"
 
 #define SOMFY_MAX_SHADES 32
 #define SOMFY_MAX_GROUPS 16
@@ -163,6 +164,7 @@ class SomfyShade : public SomfyRemote {
     // huge value at the wrap and snapped a moving shade straight to its target.
     uint32_t moveStart = 0;
     uint32_t tiltStart = 0;
+    TiltDeadTime tiltDead;
     // Queued command this shade's movement waits on (radio job id, 0 = none)
     // and since when; see txHold()/txAnchor().
     uint32_t txWaitJob = 0;
@@ -235,6 +237,9 @@ class SomfyShade : public SomfyRemote {
     // actually travel during this time so it is added to upTime/downTime at the closed end.
     uint32_t liftTime = 0;
     uint32_t tiltTime = 7000;
+    // Integrated tilt only: time the motor runs before the slats start to turn (0 = off).
+    // Added once to each tilt move, on top of its share of tiltTime.
+    uint32_t tiltDeadTime = 0;
     // Winding non-linearity correction (0 = linear/off). The roller changes diameter as the
     // curtain winds, so the visible position is not linear in travel time. curveForward maps
     // the time-linear internal position to the visible position; curveInverse does the reverse.
@@ -247,6 +252,7 @@ class SomfyShade : public SomfyRemote {
     void txAnchor(uint32_t jobId, uint32_t when);
     bool isInGroup();
     uint32_t effectiveLiftTime();
+    uint32_t effectiveTiltDeadTime();
     float curveForward(float pos);  // time-linear internal % -> visible %
     float curveInverse(float pos);  // visible % -> time-linear internal %
     float stepUpTarget(uint32_t msStep);
