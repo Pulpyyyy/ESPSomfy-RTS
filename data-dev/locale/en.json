@@ -611,6 +611,7 @@
     "RESTORE_RADIO_SETTINGS": "Restore radio settings",
     "RESTORE_DONE": "Configuration restored. The board is restarting; the page will reload by itself in a few seconds.",
     "ERR_UPLOAD_FAILED": "Upload failed",
+    "ERR_RESTORE_REFUSED": "This backup cannot be read by this firmware: it is damaged, or its format is not supported. Nothing was changed.",
     "HACS_OPEN_ON": "Open HACS repository on",
 "OTHER": "SAVE SECURITY",
     "SAVESECURITY_PIN_WARNING": "Please keep your PIN code in a safe place and do not forget it. The only way to recover a lost PIN code is to fully reload the initialization firmware, which will erase your entire configuration.",

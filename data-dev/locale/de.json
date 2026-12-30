@@ -611,6 +611,7 @@
     "RESTORE_RADIO_SETTINGS": "Funkeinstellungen wiederherstellen",
     "RESTORE_DONE": "Konfiguration wiederhergestellt. Das Gerät startet neu; die Seite lädt sich in wenigen Sekunden selbst neu.",
     "ERR_UPLOAD_FAILED": "Hochladen fehlgeschlagen",
+    "ERR_RESTORE_REFUSED": "Diese Firmware kann das Backup nicht lesen: Es ist beschädigt oder sein Format wird nicht unterstützt. Es wurde nichts geändert.",
     "HACS_OPEN_ON": "HACS-Repository öffnen in",
 "OTHER": "SAVE SECURITY",
     "SAVESECURITY_PIN_WARNING": "Bitte bewahren Sie Ihren PIN-Code an einem sicheren Ort auf und vergessen Sie ihn nicht. Die einzige Möglichkeit, einen verlorenen PIN-Code wiederherzustellen, besteht darin, die Initialisierungs-Firmware vollständig neu zu laden, wodurch Ihre gesamte Konfiguration gelöscht wird.",

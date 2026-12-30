@@ -611,6 +611,7 @@
     "RESTORE_RADIO_SETTINGS": "Restaurar configuración de radio",
     "RESTORE_DONE": "Configuración restaurada. La placa se reinicia; la página se recargará sola en unos segundos.",
     "ERR_UPLOAD_FAILED": "Error al subir el archivo",
+    "ERR_RESTORE_REFUSED": "Este firmware no puede leer esta copia de seguridad: está dañada o su formato no es compatible. No se ha cambiado nada.",
     "HACS_OPEN_ON": "Abrir el repositorio HACS en",
 "OTHER": "SAVE SECURITY",
     "SAVESECURITY_PIN_WARNING": "Por favor, guarda tu código PIN en un lugar seguro y no lo olvides. La única forma de recuperar un código PIN perdido es recargar completamente el firmware de inicialización, lo que borrará toda tu configuración.",

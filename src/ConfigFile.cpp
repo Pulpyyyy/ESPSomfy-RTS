@@ -608,16 +608,16 @@ bool ShadeConfigFile::restore(SomfyShadeController *s, const char *filename, res
   }
   return false;
 }
-bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename, restore_options_t &opts) {
-  bool opened = false;
-  if(!this->isOpen()) {
-    Serial.println("Opening shade restore file");
-    if(!this->begin(filename, true)) return false;
-    opened = true;
-  }
+bool ShadeConfigFile::canRestore(const char *filename) {
+  ShadeConfigFile file;
+  if(!file.begin(filename, true)) return false;
+  bool ok = file.isRestorable();
+  file.end();
+  return ok;
+}
+bool ShadeConfigFile::isRestorable() {
   if(!this->validate()) {
     Serial.println("Shade restore file invalid!");
-    if(opened) this->end();
     return false;
   }
   // Version numbers are shared across sibling forks, so a foreign file can
@@ -628,7 +628,6 @@ bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename,
   // anything newer than this reader - both would restore as garbage fields.
   if(this->header.version > SHADE_HDR_VER) {
     Serial.printf("Restore file version %u is newer than this firmware (%u)\n", this->header.version, SHADE_HDR_VER);
-    if(opened) this->end();
     return false;
   }
   uint16_t expectedShadeRec = this->header.version >= 28 ? SHADE_REC_SIZE
@@ -640,6 +639,18 @@ bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename,
   if(this->header.version >= 24 && this->header.shadeRecordSize != expectedShadeRec) {
     Serial.printf("Foreign v%u shade record: %u bytes declared, %u expected\n",
       this->header.version, this->header.shadeRecordSize, expectedShadeRec);
+    return false;
+  }
+  return true;
+}
+bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename, restore_options_t &opts) {
+  bool opened = false;
+  if(!this->isOpen()) {
+    Serial.println("Opening shade restore file");
+    if(!this->begin(filename, true)) return false;
+    opened = true;
+  }
+  if(!this->isRestorable()) {
     if(opened) this->end();
     return false;
   }
