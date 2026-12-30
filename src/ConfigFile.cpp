@@ -661,6 +661,13 @@ bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename,
       if(i > 0) Serial.print(",");
       Serial.print(s->rooms[i].roomId);
     }
+    if(this->header.roomRecords < SOMFY_MAX_ROOMS) {
+      uint8_t ndx = this->header.roomRecords;
+      // Clear out any positions that are not in the shade file.
+      while(ndx < SOMFY_MAX_ROOMS) {
+        ((SomfyRoom *)&s->rooms[ndx++])->clear();
+      }
+    }
     Serial.println("Restoring Shades...");
     // We should be valid so start reading.
     for(uint8_t i = 0; i < this->header.shadeRecords && i < SOMFY_MAX_SHADES; i++) {
