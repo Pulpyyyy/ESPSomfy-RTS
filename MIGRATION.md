@@ -12,16 +12,16 @@ project. Restoring an old backup on this firmware has been **verified
 end-to-end with real xkain 2.5.6 and cjkas format backups**: every
 field is read back exactly, and the fields introduced by this fork get
 neutral defaults (`liftTime` and `tiltDeadTime` 0 = disabled,
-`curveGain` 0 = no correction). Backups from any 2.x release are accepted.
+`curveGain` 0 = no correction). A backup whose
+format is not recognised is refused, and nothing is changed.
 
 > **Coming from the original project (rstrouse, 2.4.x) or the cjkas
-> fork**: their radio record uses another layout (shorter in
-> rstrouse's, different under the same version number in cjkas'); the
-> firmware detects this and keeps the current radio settings instead
-> of restoring corrupted values. Set the radio up by hand after the
-> restore (step 5): everything else (shades, rooms, groups, repeaters,
-> rolling codes) restores normally. The rstrouse format is recognised
-> by the code but has not been checked with a real backup yet.
+> fork**: the radio settings (pins, frequency, power) are restored too.
+> These backups do not say which board you have, so the Radio page shows
+> the pins as **set manually**, with the values of your backup. The noise
+> detection option of the cjkas fork has no equivalent here and is
+> ignored. The rstrouse format has not been checked with a backup from a
+> real board yet.
 
 ## Before you start
 
@@ -125,9 +125,7 @@ where it left off.
    orders, especially when several are sent at once. Set at least 2
    (3 or 4 for a distant shade). Do the same for groups.
 3. Open **Device › Radio**: the radio must be enabled, with the right
-   pins and frequency. If it is not (radio option not ticked, or a
-   backup from the original rstrouse project or the cjkas fork, whose
-   radio is not carried over),
+   pins and frequency. If it is not (radio option not ticked),
    choose your board in **GPIO Assignment**, turn the radio on and
    save.
 4. Immediately create a **new** backup from this firmware. The new

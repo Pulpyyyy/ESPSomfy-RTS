@@ -732,17 +732,7 @@ bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename,
   if(opts.shades) s->commit();
   if(opts.transceiver)
   {
-    // Sibling forks reuse version numbers with different layouts: cjkas v24
-    // ships an 80-byte transceiver record (no radioBoardType, adds
-    // noiseDetection) where the rstrouse lineage has 78. Parsing it here would
-    // silently corrupt the radio settings, so only a record of the exact size
-    // this reader expects is restored; anything else keeps the live config.
-    if(this->header.transRecordSize == TRANS_REC_SIZE) {
-      this->readTransRecord(s->transceiver.config);
-      s->transceiver.save();
-    }
-    else
-      Serial.printf("Foreign transceiver record (%u bytes): keeping the current radio settings\n", this->header.transRecordSize);
+    if(this->readTransRecord(s->transceiver.config)) s->transceiver.save();
   }
   if(opts.settings || opts.network) settings.save();
   if(opts.settings) settings.NTP.save();
@@ -821,19 +811,28 @@ bool ShadeConfigFile::readNetRecord(restore_options_t &opts) {
   }
   return true;
 }
+// False when the record is absent or of an unknown layout: cfg is then untouched.
 bool ShadeConfigFile::readTransRecord(transceiver_config_t &cfg) {
   if(this->header.transRecordSize > 0) {
+    // Three layouts share the same values, and only the length tells them apart:
+    // the original project has no radioBoardType (74), this lineage has one (78),
+    // and the cjkas fork has none but ends with noiseDetection (80), which has no
+    // equivalent here. The length is measured: some releases declare 74 and write 80.
     uint32_t startPos = this->file.position();
+    this->seekChar(CFG_REC_END);
+    uint32_t len = this->file.position() - startPos;
+    this->file.seek(startPos, SeekSet);
+    if(len != TRANS_REC_SIZE && len != 74 && len != 80) {
+      Serial.printf("Foreign transceiver record (%u bytes): keeping the current radio settings\n", len);
+      return false;
+    }
     Serial.println("Reading Transceiver settings from file...");
     cfg.enabled = this->readBool(false);
     cfg.proto = static_cast<radio_proto>(this->readUInt8(0));
     cfg.type = this->readUInt8(56);
-    if(this->header.transRecordSize < 78) {
-      cfg.radioBoardType = 0;
-      //Serial.println("Old backup detected (v2.4.6), skipping radioBoardType");
-    } else {
-      cfg.radioBoardType = this->readUInt8(0);
-    }
+    // Without a board type, 255 (set manually): the Radio page then shows the pins
+    // below, where 0 would show, and save, those of the default board.
+    cfg.radioBoardType = len == TRANS_REC_SIZE ? this->readUInt8(0) : 255;
     cfg.SCKPin = this->readUInt8(cfg.SCKPin);
     cfg.CSNPin = this->readUInt8(cfg.CSNPin);
     cfg.MOSIPin = this->readUInt8(cfg.MOSIPin);
@@ -844,13 +843,13 @@ bool ShadeConfigFile::readTransRecord(transceiver_config_t &cfg) {
     cfg.rxBandwidth = this->readFloat(cfg.rxBandwidth);
     cfg.deviation = this->readFloat(cfg.deviation);
     cfg.txPower = this->readInt8(cfg.txPower);
-    if(this->file.position() != startPos + this->header.transRecordSize) {
+    if(this->file.position() != startPos + len) {
       Serial.println("Reading to end of transceiver record");
       this->endRecord();
     }
-    
+    return true;
   }
-  return true; 
+  return false;
 }
 bool ShadeConfigFile::readSettingsRecord() {
   if(this->header.settingsRecordSize > 0) {
