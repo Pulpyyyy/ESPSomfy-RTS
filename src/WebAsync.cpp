@@ -1115,7 +1115,6 @@ void WebAsync::begin() {
       bool mine;
       { SomfyGuard guard; mine = request == g_uploadOwner && webServer.uploadSuccess; }
       if(mine) {
-        request->send(200, "application/json", "{\"status\":\"Success\",\"desc\":\"Restoring Shade settings\"}");
         restore_options_t opts;
         if(request->hasParam("data", true)) {
           StaticJsonDocument<256> doc;
@@ -1125,6 +1124,18 @@ void WebAsync::begin() {
           opts.fromJSON(obj);
         }
         else opts.shades = true;
+        // Judge the file before answering: a refused one changes nothing, so the
+        // client must hear about it and there is nothing to reboot for.
+        bool readable;
+        {
+          SomfyGuard guard;
+          readable = ShadeConfigFile::canRestore("/shades.tmp");
+        }
+        if(!readable) {
+          request->send(422, "application/json", F("{\"status\":\"ERROR\",\"desc\":\"This backup cannot be read by this firmware. Nothing was changed.\"}"));
+          return;
+        }
+        request->send(200, "application/json", "{\"status\":\"Success\",\"desc\":\"Restoring Shade settings\"}");
         {
           SomfyGuard guard;
           ShadeConfigFile::restore(&somfy, "/shades.tmp", opts);

@@ -67,7 +67,6 @@ void Web::beginSystemRoutes() {
     server.sendHeader("Connection", "close");
     if(!webServer.ensureAuth(server, true)) return;
     if(webServer.uploadSuccess) {
-      server.send(200, _encoding_json, "{\"status\":\"Success\",\"desc\":\"Restoring Shade settings\"}");
       restore_options_t opts;
       if(server.hasArg("data")) {
         Serial.println(server.arg("data"));
@@ -86,6 +85,12 @@ void Web::beginSystemRoutes() {
         Serial.println("No restore options sent.  Using defaults...");
         opts.shades = true;
       }
+      if(!ShadeConfigFile::canRestore("/shades.tmp")) {
+        // A refused file changes nothing: say so, and do not reboot.
+        server.send(422, _encoding_json, F("{\"status\":\"ERROR\",\"desc\":\"This backup cannot be read by this firmware. Nothing was changed.\"}"));
+        return;
+      }
+      server.send(200, _encoding_json, "{\"status\":\"Success\",\"desc\":\"Restoring Shade settings\"}");
       ShadeConfigFile::restore(&somfy, "/shades.tmp", opts);
       Serial.println("Rebooting ESP for restored settings...");
       rebootDelay.reboot = true;

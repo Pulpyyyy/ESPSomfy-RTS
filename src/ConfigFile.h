@@ -100,5 +100,8 @@ class ShadeConfigFile : public ConfigFile {
     void end();
     //bool seekRecordById(uint8_t id);
     bool validate();
+    // True when restoreFile() accepts this file; reads it without changing anything.
+    static bool canRestore(const char *filename);
+    bool isRestorable();
 };
 #endif

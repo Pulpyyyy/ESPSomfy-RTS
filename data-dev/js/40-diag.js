@@ -1338,6 +1338,7 @@ class Firmware {
                 // no longer reboots) and says why. Show it instead of a silent finish.
                 let desc = '';
                 try { desc = JSON.parse(xhr.responseText).desc || ''; } catch (e) { }
+                if (service === '/restore' && xhr.status === 422) desc = tr('ERR_RESTORE_REFUSED');
                 ui.serviceError(el, desc || `HTTP ${xhr.status}`);
                 return;
             }

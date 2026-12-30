@@ -611,6 +611,7 @@
     "RESTORE_RADIO_SETTINGS": "Restaurer paramètres radio",
     "RESTORE_DONE": "Configuration restaurée. La carte redémarre, la page se rechargera d'elle-même dans quelques secondes.",
     "ERR_UPLOAD_FAILED": "Échec du téléversement",
+    "ERR_RESTORE_REFUSED": "Ce firmware ne peut pas lire cette sauvegarde : elle est abîmée ou son format n'est pas pris en charge. Rien n'a été modifié.",
     "HACS_OPEN_ON": "Ouvrir le dépôt HACS sur",
 "OTHER": "SAVE SECURITY",
     "SAVESECURITY_PIN_WARNING": "Veuillez conserver votre code PIN en lieu sûr et surtout ne pas l’oublier. Le seul moyen de récupérer un code PIN perdu est de recharger complètement le firmware d’initialisation, ce qui effacera toute votre configuration.",
