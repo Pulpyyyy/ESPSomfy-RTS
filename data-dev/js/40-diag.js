@@ -683,7 +683,8 @@ class Firmware {
             const lines = e.target.result.split('\n');
             if (lines.length > 0) {
                 const ver = parseInt(lines[0].split(',')[0]);
-                if (!isNaN(ver) && ver < 25) {
+                // Up to format 13 a backup holds no settings, network or radio record.
+                if (!isNaN(ver) && ver < 14) {
                     let prompt = ui.promptMessage(tr('PROMPT_RESTORE_FILE_TITLE'), () => closeOverlay(prompt));
 
                     prompt.querySelector('.sub-message').innerHTML = `<p style="color:var(--warn); font-weight:bold;"><p>${tr('PROMPT_RESTORE_FILE_DESC')}</p><p><b>${tr('PROMPT_RESTORE_FILE_DESC_1')}</b></p><p>${tr('PROMPT_RESTORE_FILE_DESC_2')}</p>`;
