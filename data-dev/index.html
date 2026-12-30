@@ -299,6 +299,14 @@
                                         <label class="label" for="fldTiltTime" tr="SHADE_TILT_TIME"></label>
                                         <input id="fldTiltTime" class="inputAndSelect" name="shadeTiltTime" type="number" min="0" max="60000" data-bind="tiltTime" data-datatype="int" maxlength=5 tr="SHADE_MS_PLH"  placeholder="milliseconds" onchange="clampNumField(this, 7000);"/>
                                     </div>
+                                    <div id="divTiltDeadTime" style="display:none;">
+                                        <hr>
+                                        <div>
+                                            <label class="label" for="fldTiltDeadTime" tr="SHADE_TILT_DEAD_TIME"></label>
+                                            <input id="fldTiltDeadTime" class="inputAndSelect" name="shadeTiltDeadTime" type="number" min="0" max="10000" step="1" data-bind="tiltDeadTime" data-datatype="int" maxlength=5 tr="SHADE_MS_PLH"  placeholder="milliseconds" onchange="clampNumField(this, 0);"/>
+                                            <p class="field-help" tr="SHADE_TILT_DEAD_TIME_HELP"></p>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div id="divStepSettings">
                                 <hr id="hrDivStepSettings">

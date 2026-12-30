@@ -118,6 +118,7 @@ int8_t SomfyShade::fromJSON(JsonObject &obj) {
     // Same reasoning as liftTime above: both divide the position math, and both were
     // reaching it unchecked -- tiltTime had no bound anywhere, in the UI or here.
     if(obj.containsKey("tiltTime")) this->tiltTime = min(obj["tiltTime"].as<uint32_t>(), (uint32_t)60000);
+    if(obj.containsKey("tiltDeadTime")) this->tiltDeadTime = min(obj["tiltDeadTime"].as<uint32_t>(), (uint32_t)10000);
     if(obj.containsKey("stepSize")) this->stepSize = constrain(obj["stepSize"].as<int>(), 1, 1000);
     if(obj.containsKey("hasTilt")) this->tiltType = static_cast<bool>(obj["hasTilt"]) ? tilt_types::none : tilt_types::tiltmotor;
     if(obj.containsKey("bitLength")) this->bitLength = obj["bitLength"];
@@ -245,6 +246,7 @@ void SomfyShade::toJSON(JsonResponse &json, bool includeSecrets) {
   json.addElem("tiltPosition", this->transformPosition(this->currentTiltPos));
   json.addElem("tiltDirection", this->tiltDirection);
   json.addElem("tiltTime", (uint32_t)this->tiltTime);
+  json.addElem("tiltDeadTime", (uint32_t)this->tiltDeadTime);
   json.addElem("stepSize", (uint32_t)this->stepSize);
   json.addElem("tiltTarget", this->transformPosition(this->tiltTarget));
   json.addElem("target", this->transformPosition(this->target));

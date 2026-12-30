@@ -11,8 +11,8 @@ The backup format is versioned field by field since the original
 project. Restoring an old backup on this firmware has been **verified
 end-to-end with real xkain 2.5.6 and cjkas format backups**: every
 field is read back exactly, and the fields introduced by this fork get
-neutral defaults (`liftTime` 0 = disabled, `curveGain` 0 = no
-correction). Backups from any 2.x release are accepted.
+neutral defaults (`liftTime` and `tiltDeadTime` 0 = disabled,
+`curveGain` 0 = no correction). Backups from any 2.x release are accepted.
 
 > **Coming from the original project (rstrouse, 2.4.x) or the cjkas
 > fork**: their radio record uses another layout (shorter in
@@ -131,8 +131,8 @@ where it left off.
    choose your board in **GPIO Assignment**, turn the radio on and
    save.
 4. Immediately create a **new** backup from this firmware. The new
-   file uses the current format (per-shade `liftTime` and `curveGain`
-   are included) and is the one to keep from now on.
+   file uses the current format (per-shade `liftTime`, `curveGain` and
+   `tiltDeadTime` are included) and is the one to keep from now on.
 
 > **Going back?** Keep the *old* v2.x backup file. A backup written by
 > this firmware uses a newer record layout that a v2.x device rejects

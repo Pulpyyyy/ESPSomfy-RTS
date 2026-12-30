@@ -2061,6 +2061,9 @@ class Somfy {
             const fldTilt = g('fldTiltTime')?.parentElement;
             if (fldTilt) fldTilt.style.display = curTilt ? 'inline-block' : 'none';
 
+            // Only an integrated tilt has a dead time (effectiveTiltDeadTime).
+            disp('divTiltDeadTime', curTilt === 2);
+
             const showStepHR = [7, 8, 2, 4, 0].includes(type) || (type === 1 && [2, 3, 4].includes(tilt));
 
         disp('hrDivStepSettings', showStepHR);
@@ -2119,7 +2122,7 @@ class Somfy {
     // Travel times are typed in milliseconds (the firmware unit); each field echoes
     // the value in seconds underneath, which is how people read a travel time.
     msHelpsRefresh() {
-        ['fldShadeUpTime', 'fldShadeDownTime', 'fldShadeLiftTime', 'fldTiltTime'].forEach(id => {
+        ['fldShadeUpTime', 'fldShadeDownTime', 'fldShadeLiftTime', 'fldTiltTime', 'fldTiltDeadTime'].forEach(id => {
             const f = get(id);
             if (!f) return;
             let h = get(id + 'Sec');
@@ -2192,7 +2195,7 @@ class Somfy {
             if (isNew) {
                 Object.assign(shade, {
                     name: '', shadeType: 4, roomId: 0, downTime: 10000, upTime: 10000, liftTime: 0,
-                    tiltTime: 7000, tiltType: 0, flipCommands: 0, flipPosition: 0, paired: 0, sunSensor: 0, simMy: 0, repeats: DEFAULT_REPEATS
+                    tiltTime: 7000, tiltDeadTime: 0, tiltType: 0, flipCommands: 0, flipPosition: 0, paired: 0, sunSensor: 0, simMy: 0, repeats: DEFAULT_REPEATS
                 });
             }
             this.editRadio = isNew ? null : { addr: shade.remoteAddress, bits: shade.bitLength, proto: shade.proto, paired: !!shade.paired };
@@ -2416,6 +2419,7 @@ class Somfy {
 
         // Empty field, or firmware older than the UI (JSON without liftTime): 0 = original behaviour.
         if (isNaN(obj.liftTime)) obj.liftTime = 0;
+        if (isNaN(obj.tiltDeadTime)) obj.tiltDeadTime = 0;
 
         ui.clearFieldErrors(g('somfyShade'));
         // Third entry: the field the message belongs to, so the user is put in front of
