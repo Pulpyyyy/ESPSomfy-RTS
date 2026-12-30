@@ -634,6 +634,9 @@ bool ShadeConfigFile::restoreFile(SomfyShadeController *s, const char *filename,
   uint16_t expectedShadeRec = this->header.version >= 28 ? SHADE_REC_SIZE
     : this->header.version == 27 ? 299
     : this->header.version == 26 ? 287 : 276;
+  // The shade record may also come without liftTime. readShadeRecord() tells the two
+  // layouts apart by the same size.
+  if(this->header.version == 26 && this->header.shadeRecordSize == 276) expectedShadeRec = 276;
   if(this->header.version >= 24 && this->header.shadeRecordSize != expectedShadeRec) {
     Serial.printf("Foreign v%u shade record: %u bytes declared, %u expected\n",
       this->header.version, this->header.shadeRecordSize, expectedShadeRec);
@@ -1041,7 +1044,8 @@ bool ShadeConfigFile::readShadeRecord(SomfyShade *shade) {
     pinMode(shade->gpioMy, OUTPUT);
   if(this->header.version >= 19) shade->roomId = this->readUInt8(0);
   // Reset to 0 for older backups so restoring one rolls the setting back too.
-  if(this->header.version > 25) shade->liftTime = this->readUInt32(0);
+  // A shorter record ends before it: reading on would eat the next record.
+  if(this->header.version > 25 && this->header.shadeRecordSize >= 287) shade->liftTime = this->readUInt32(0);
   else shade->liftTime = 0;
   // curveGain added in v27; a v26 file (or older) defaults to 0 = linear, so no
   // existing shade changes behaviour after the upgrade.
