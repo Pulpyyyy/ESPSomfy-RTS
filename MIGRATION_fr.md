@@ -12,18 +12,16 @@ d'origine. La restauration d'une ancienne sauvegarde sur ce firmware a
 été **vérifiée de bout en bout avec de vraies sauvegardes aux formats
 xkain 2.5.6 et cjkas** : chaque champ est relu à l'identique, et les
 champs ajoutés par ce fork prennent des valeurs neutres (`liftTime`
-et `tiltDeadTime` 0 = désactivé, `curveGain` 0 = pas de correction). Les sauvegardes de
-toutes les versions 2.x sont acceptées.
+et `tiltDeadTime` 0 = désactivé, `curveGain` 0 = pas de correction). Une sauvegarde
+dont le format n'est pas reconnu est refusée, et rien n'est modifié.
 
 > **Venant du projet d'origine (rstrouse, 2.4.x) ou du fork cjkas** :
-> leur enregistrement radio a un autre format (plus court chez
-> rstrouse, différent sous le même numéro de version chez cjkas) ; le
-> firmware le détecte et conserve alors les réglages radio actuels au
-> lieu de restaurer des valeurs corrompues. Réglez la radio à la main
-> après la restauration (étape 5) : tout le reste (volets, pièces,
-> groupes, répéteurs, rolling codes) se restaure normalement. Le format
-> rstrouse est reconnu par le code, mais n'a pas encore été vérifié
-> avec une vraie sauvegarde.
+> les réglages radio (broches, fréquence, puissance) sont repris aussi.
+> Ces sauvegardes n'indiquent pas le modèle de carte : la page Radio
+> affiche donc les broches en **réglage manuel**, avec les valeurs de
+> votre sauvegarde. L'option de détection du bruit du fork cjkas n'a pas
+> d'équivalent ici et est ignorée. Le format rstrouse n'a pas encore été
+> vérifié avec la sauvegarde d'une vraie carte.
 
 ## Avant de commencer
 
@@ -135,8 +133,7 @@ exactement où il s'était arrêté.
    éloigné). Faites de même pour les groupes.
 3. Ouvrez **Appareil › Radio** : la radio doit être activée, avec les
    bonnes broches et la bonne fréquence. Si ce n'est pas le cas
-   (option radio non cochée, ou sauvegarde du projet d'origine
-   rstrouse ou du fork cjkas, dont la radio n'est pas reprise), choisissez
+   (option radio non cochée), choisissez
    votre carte dans **Assignation GPIO**, allumez la radio et
    enregistrez.
 4. Créez immédiatement une **nouvelle** sauvegarde depuis ce firmware.
